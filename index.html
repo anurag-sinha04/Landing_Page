@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAT 2027 Sectionals</title>
+
+  <!-- Inter & Plus Jakarta Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .bg-hero-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+
+  <!--
+    External Data File: sectionals.js
+    Create a sectionals.js file in the same folder with window.SECTIONALS = [ ... ]
+    If sectionals.js is missing, this page gracefully falls back to DEFAULT_SECTIONALS below.
+  -->
+  <script src="sectionals.js" defer></script>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans antialiased flex flex-col selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Upgraded Deep-Navy Hero Header -->
+  <header class="relative overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+    <!-- Subtle Ambient Glow & Grid Pattern -->
+    <div class="pointer-events-none absolute inset-0 bg-hero-grid opacity-70" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-indigo-500/15 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-6 py-10 sm:py-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-2xl">
+        <!-- Catchy Highlight Pill -->
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-400/30 px-3.5 py-1 mb-4">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+          </span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
+            100% CLAT 2027 From Here
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          CLAT 2027 GK Sectionals
+        </h1>
+
+        <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Everything you need to ace Current Affairs &amp; GK — right in one place.
+          Pick a sectional below and sharpen your edge for Top NLUs.
+        </p>
+      </div>
+
+      <!-- Synced Dynamic Test Count Badge -->
+      <div class="self-start md:self-end shrink-0">
+        <div
+          id="sectionalCountBadge"
+          class="inline-flex items-center gap-3 rounded-2xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 px-4 py-2.5 shadow-lg shadow-black/20"
+        >
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 leading-none">
+              Available Tests
+            </span>
+            <span id="sectionalCountText" class="mt-1 text-sm font-bold text-white leading-none whitespace-nowrap">
+              0 Sectionals
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Clickable Sectional Cards Grid -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-6 py-10 sm:py-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500">
+        Select a Sectional to Begin
+      </h2>
+      <span class="text-xs text-slate-400 hidden sm:inline">
+        Opens in a new tab
+      </span>
+    </div>
+
+    <div
+      id="sectionalsGrid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+      aria-label="CLAT 2027 GK Sectional Tests"
+    >
+      <!-- Cards are generated automatically from sectionals.js or DEFAULT_SECTIONALS -->
+    </div>
+  </main>
+
+  <!-- Clean Grounded Footer -->
+  <footer class="mt-auto border-t border-slate-200/80 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+        <span class="font-display text-sm font-bold text-slate-900">
+          CLAT 2027 GK Hub
+        </span>
+        <span class="text-slate-300" aria-hidden="true">|</span>
+        <span class="text-xs sm:text-sm text-slate-500">
+          Daily practice builds NLU ranks.
+        </span>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        &copy; 2027 CLAT GK Sectionals. All the best for your prep!
+      </p>
+    </div>
+  </footer>
+
+  <!-- Inline Sync & Card Renderer Script (Core Logic Preserved) -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * Fallback sample list used automatically when sectionals.js is not present.
+       *
+       * Both formats are supported here and in sectionals.js (via window.SECTIONALS):
+       *   1) Object format: { title: "GK Sectional 1", url: "https://..." }
+       *   2) Plain URL string: "https://..." (auto-titled "GK Sectional 1", "GK Sectional 2", etc.)
+       */
+      const DEFAULT_SECTIONALS = [
+        { title: 'GK Sectional 1', url: 'https://example.com/gk-sectional-1' },
+        { title: 'GK Sectional 2', url: 'https://example.com/gk-sectional-2' },
+        { title: 'GK Sectional 3', url: 'https://example.com/gk-sectional-3' },
+        { title: 'GK Sectional 4', url: 'https://example.com/gk-sectional-4' },
+        { title: 'GK Sectional 5', url: 'https://example.com/gk-sectional-5' },
+        { title: 'GK Sectional 6', url: 'https://example.com/gk-sectional-6' },
+      ];
+
+      /**
+       * Normalizes raw entries (plain URL strings or { title, url } objects)
+       * into a clean array of { number, title, url } items.
+       */
+      function normalizeSectionals(rawList) {
+        if (!Array.isArray(rawList)) return [];
+
+        const normalized = [];
+
+        rawList.forEach(function (entry) {
+          let url = '';
+          let title = '';
+
+          if (typeof entry === 'string') {
+            url = entry.trim();
+          } else if (entry && typeof entry === 'object') {
+            url = typeof entry.url === 'string' ? entry.url.trim() : '';
+            title = typeof entry.title === 'string' ? entry.title.trim() : '';
+          }
+
+          if (!url) return;
+
+          const index = normalized.length;
+          normalized.push({
+            number: String(index + 1).padStart(2, '0'),
+            title: title || 'GK Sectional ' + (index + 1),
+            url: url,
+          });
+        });
+
+        return normalized;
+      }
+
+      /**
+       * Creates a direct <a href="..." target="_blank" rel="noopener noreferrer"> card element.
+       * No click handlers or modals intercept navigation.
+       */
+      function createSectionalCard(item) {
+        const card = document.createElement('a');
+        card.href = item.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className =
+          'group relative overflow-hidden flex flex-col justify-between bg-white border border-slate-200/90 rounded-2xl p-6 ' +
+          'shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out ' +
+          'hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-900/[0.06] hover:border-amber-400/80 ' +
+          'focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:ring-offset-2';
+
+        // Subtle Top Accent Bar on Hover
+        const topAccent = document.createElement('span');
+        topAccent.className =
+          'pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 ' +
+          'opacity-0 transition-opacity duration-300 group-hover:opacity-100';
+        topAccent.setAttribute('aria-hidden', 'true');
+
+        // Top Row: Numbered Badge + External Link Arrow Icon
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-3 mb-5';
+
+        const badge = document.createElement('span');
+        badge.className =
+          'inline-flex items-center justify-center rounded-xl bg-[#0F172A] px-3 py-1.5 ' +
+          'text-xs font-bold tracking-wider text-amber-400 shadow-sm transition-colors duration-200 group-hover:bg-slate-800';
+        badge.textContent = '#' + item.number;
+
+        const arrowWrap = document.createElement('span');
+        arrowWrap.className =
+          'inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 ' +
+          'text-slate-400 transition-all duration-200 group-hover:bg-amber-50 group-hover:border-amber-200 group-hover:text-amber-600 group-hover:rotate-12';
+        arrowWrap.setAttribute('aria-hidden', 'true');
+        arrowWrap.innerHTML =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+          '<line x1="7" y1="17" x2="17" y2="7"></line>' +
+          '<polyline points="7 7 17 7 17 17"></polyline>' +
+          '</svg>';
+
+        topRow.appendChild(badge);
+        topRow.appendChild(arrowWrap);
+
+        // Card Content Block
+        const contentWrap = document.createElement('div');
+        contentWrap.className = 'mb-6';
+
+        const metaTag = document.createElement('p');
+        metaTag.className = 'text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5';
+        metaTag.textContent = 'CLAT 2027 • General Knowledge';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className =
+          'font-display text-lg font-bold text-[#0F172A] tracking-tight leading-snug break-words ' +
+          'transition-colors duration-200 group-hover:text-slate-950';
+        titleEl.textContent = item.title;
+
+        contentWrap.appendChild(metaTag);
+        contentWrap.appendChild(titleEl);
+
+        // Clean Footer CTA
+        const footer = document.createElement('div');
+        footer.className =
+          'pt-4 mt-auto border-t border-slate-100 flex items-center justify-between text-sm font-semibold ' +
+          'text-slate-700 group-hover:text-amber-600 transition-colors duration-200';
+        footer.innerHTML =
+          '<span>Start Sectional</span>' +
+          '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-600 ' +
+          'transition-all duration-200 group-hover:bg-amber-500 group-hover:text-white group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>';
+
+        card.appendChild(topAccent);
+        card.appendChild(topRow);
+        card.appendChild(contentWrap);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      /**
+       * Syncs from window.SECTIONALS (loaded via sectionals.js) or falls back to DEFAULT_SECTIONALS,
+       * updates the header count pill, and renders all cards.
+       */
+      function renderSectionals() {
+        try {
+          const grid = document.getElementById('sectionalsGrid');
+          const countText = document.getElementById('sectionalCountText');
+          if (!grid || !countText) return;
+
+          const sourceList =
+            typeof window.SECTIONALS !== 'undefined' && Array.isArray(window.SECTIONALS)
+              ? window.SECTIONALS
+              : DEFAULT_SECTIONALS;
+
+          const items = normalizeSectionals(sourceList);
+
+          // Update dynamic test count pill
+          countText.textContent =
+            items.length + (items.length === 1 ? ' Sectional' : ' Sectionals');
+
+          // Render cards cleanly
+          grid.innerHTML = '';
+
+          if (items.length === 0) {
+            const emptyMsg = document.createElement('p');
+            emptyMsg.className =
+              'col-span-full text-center text-slate-500 bg-white border border-dashed border-slate-300 rounded-2xl py-14 px-6 text-sm';
+            emptyMsg.textContent = 'No sectionals added yet. Add URLs to sectionals.js to display cards here.';
+            grid.appendChild(emptyMsg);
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          items.forEach(function (item) {
+            fragment.appendChild(createSectionalCard(item));
+          });
+          grid.appendChild(fragment);
+        } catch (err) {
+          console.error('Failed to render sectionals:', err);
+        }
+      }
+
+      // Wait for deferred sectionals.js to finish before rendering
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderSectionals);
+      } else {
+        renderSectionals();
+      }
+    })();
+  </script>
+</body>
+</html>
