@@ -6,7 +6,7 @@ window.SECTIONALS = [
   },
   {
     title: "GK Sectional 2",
-    url: "clat-gk02.vercel.app"
+    url: "https://clat-gk02.vercel.app/"
   }
 //   {
 //     title: "GK Sectional 3",
